@@ -41,8 +41,19 @@ app.get('/api/items', auth, (req, res) => {
   res.json(db.prepare('SELECT * FROM items WHERE user_id=?').all(req.user.id));
 });
 
+// ОБНОВЛЕННЫЙ ЭНДПОИНТ ДОБАВЛЕНИЯ
 app.post('/api/items', auth, upload.single('image'), (req, res) => {
-  const imageUrl = req.file ? `/uploads/${req.file.filename}` : null;
+  let imageUrl = null;
+  
+  // Если пришел файл (с галереи или камеры)
+  if (req.file) {
+    imageUrl = `/uploads/${req.file.filename}`;
+  } 
+  // Если пришла ссылка (из интернета)
+  else if (req.body.image_url_from_net) {
+    imageUrl = req.body.image_url_from_net;
+  }
+
   const r = db.prepare('INSERT INTO items (user_id,title,image_url) VALUES (?,?,?)')
     .run(req.user.id, req.body.title, imageUrl);
   res.json({ id: r.lastInsertRowid, title: req.body.title, image_url: imageUrl });
