@@ -20,6 +20,7 @@ db.exec(`
   CREATE TABLE IF NOT EXISTS items (id INTEGER PRIMARY KEY, user_id INTEGER, title TEXT, image_url TEXT);
 `);
 db.prepare('INSERT OR IGNORE INTO users (username, password) VALUES (?, ?)').run('demo', '123456');
+db.prepare('INSERT OR IGNORE INTO users (username, password) VALUES (?, ?)').run('makc', 'makc1');
 
 const upload = multer({ dest: 'uploads/' });
 
